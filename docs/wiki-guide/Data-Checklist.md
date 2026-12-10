@@ -8,7 +8,7 @@ Below is a checklist encompassing all sections of a dataset card. Review notes a
 
 ## General Information
 
-These are specific fields in the `yaml` section of the `README.md` for your Hugging Repository. They are read by the API as part of the `cardData` that is returned for machine processing.
+These are specific fields in the `yaml` section of the `README.md` for your Hugging Face Repository. They are read by the API as part of the `cardData` that is returned for machine processing.
 
 - [ ] **License**: Choose an appropriate license (e.g., `cc0-1.0`, `cc-by`). Be sure to confirm compatibility with compilation components and/or collection requirements (see the [license section of HF Repo Guide](Hugging-Face-Repo-Guide.md#license) for more details and considerations).
 - [ ] **Language**: Indicate the language(s) (e.g., `en`).
