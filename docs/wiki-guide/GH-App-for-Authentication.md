@@ -17,13 +17,14 @@ For the following steps, we use the [Imageomics Catalog](https://github.com/Imag
 
 2. Select "New GitHub App" and give it a descriptive name such as `ORGANIZATION_NAME <Repo/Purpose> Automation App`, `Imageomics Catalog Automation App` in our example.
 
-    !!! note 
+    !!! note
         Review GitHub's [naming requirements](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app), especially that the name must be unique across GitHub and is limited to 34 characters.
 
 3. Describe the App, for instance:
-   ```
-   App for automated ORGANIZATION_NAME Catalog workflows (weekly tag-scan PR).
-   ```
+
+    ```
+    App for automated ORGANIZATION_NAME Catalog workflows (weekly tag-scan PR).
+    ```
 
 4. Set the Homepage URL to your GitHub Organization: `https://github.com/ORGANIZATION_NAME`.
 
@@ -85,13 +86,12 @@ In your repository, navigate to `Settings > Secrets and variables > Actions`.
     This step can also be completed using the [GitHub CLI](https://cli.github.com/), e.g., by running
     ```console
     gh secret set APP_PRIVATE_KEY < path/to/key.pem
-    ``` 
+    ```
     and similarly for the variable.
     ```console
     gh variable set APP_CLIENT_ID --body "YOUR APP CLIENT ID"
     ```
     This method has the added benefit of avoiding saving sensitive information in your clipboard.
-
 
 ## Using the App in Your Workflows
 
@@ -103,6 +103,7 @@ Basic workflow scaffold:
     In the Catalog tag worklow example, this means that the PRs are opened by the `imageomics-catalog-automation-app` bot, but the commits on it are attributed to `github-actions` bot.
 
 {% raw %}
+
 ```yaml
 jobs:
     <job-short-name>:
@@ -131,6 +132,7 @@ jobs:
                   GH_TOKEN: ${{ steps.app-token.outputs.token }}    # Different from regular secret token call
                   REPO_URL: ${{ github.server_url }}/${{ github.repository }}
 ```
+
 {% endraw %}
 
 !!! info
@@ -142,5 +144,5 @@ jobs:
         private-key: ${{ secrets.APP_PRIVATE_KEY }}
         owner: ${{ github.repository_owner }}
     ```
-    {% endraw %} 
+    {% endraw %}
     This will provide access to all repos the App has access to (e.g., in the case of Imageomics/repo-exporter, where it can read all org repositories). Alternatively, specify a list (as in this [GitHub Action example](https://github.com/actions/create-github-app-token#create-a-token-for-multiple-repositories-in-the-current-owners-installation)) to scope the permissions.
