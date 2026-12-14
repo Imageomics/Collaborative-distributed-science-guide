@@ -1,6 +1,6 @@
 # GitHub App Authentication
 
-GitHub recommends using [GitHub Apps](https://docs.github.com/en/apps/overview) for authentication, over Personal Access Tokens (PATs). Such an App is essentially a more secure, drop-in replacement for a PAT; it generates a temporary, fine-grained token for each use, and it is not tied to an individual. In Imageomics and ABC, we use these for our Catalog repositories (the worked example below) and for the [Imageomics/repo-exporter](https://github.com/Imageomics/repo-exporter) weekly runs to provide read access to repositories.
+GitHub recommends using [GitHub Apps](https://docs.github.com/en/apps/overview) for authentication, over Personal Access Tokens (PATs). Such an App is essentially a more secure, drop-in replacement for a PAT; it generates a temporary, fine-grained token for each use, and it is not tied to an individual. In Imageomics and ABC, we use these for automated PR generation and management in our Catalog repositories (the worked example below) and for read access to repositories in the [Imageomics/repo-exporter](https://github.com/Imageomics/repo-exporter) weekly runs.
 
 ## Creating Your App for Automated Authentication in Workflows
 
